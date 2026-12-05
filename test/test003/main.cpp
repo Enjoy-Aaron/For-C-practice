@@ -2,23 +2,29 @@
 using namespace std;
 typedef unsigned long long ll;
 
-ll pown(ll a,int b)
-{
-    ll res=1;
-    while (b){
-        if (b&1){
-            res*=a;
-        }
-        a*=a;
-        b>>=1;
-        printf("%llu\n",res);
+typedef struct STU{
+    int num;
+    int time;
+    char name[50];
+    int order;
+    bool operator<(const STU& other) const{
+        if (this->num != other.num) return num <other.num;
+        return order > other.order;
     }
-    return res;
-}
+}STU;
+
+struct cmp{
+    bool operator()(const STU& a, const STU& b) {
+        return a.order > a.order;
+    }
+};
+
+priority_queue<STU, vector<STU>, cmp> pq;
+
+
 
 int main()
 {
-    ll res=pown(2,63);
-    printf("%llu",res);
+    
     return 0;
 }

@@ -9,30 +9,30 @@ using namespace std;
 typedef int Status;
 typedef int vertexType;
 typedef int ArcType;
-typedef int OtherInfo
-typedef struct {
+typedef int OtherInfo;
+typedef struct AMGraph {
     vertexType vexs[MVNum];
     ArcType arcs[MVNum][MVNum];
     int vexnum, arcnum;
 }AMGraph;
 typedef struct ArcNode {
     int adjvex;
-    struct ArcNode *nextarc;
+    ArcNode *nextarc;
     OtherInfo info;
 }ArcNode;
 typedef struct VNode {
     vertexType data;
     ArcNode *firstarc;
 }VNode, AdjList[MVNum];
-typedef struct {
+typedef struct ALGraph {
     AdjList vertices;
     int vexnum, arcnum;
 }ALGraph;
 
 int LocateVex(AMGraph G, vertexType v)
 {
-    for (int i=0;i<G.vexnum;++i) {
-        if (v==G.vexs[i]) return i;
+    for (int i=0; i<G.vexnum; ++i) {
+        if (v == G.vexs[i]) return i;
     }
     return -1;
 }
@@ -40,30 +40,31 @@ int LocateVex(AMGraph G, vertexType v)
 Status CreateUDN(AMGraph &G)
 {
     cin >> G.vexnum >> G.arcnum;
-    for (int i=0;i<G.vexnum;++i) {
-        G.vexs[i]=i+1;
+    for (int i=0; i<G.arcnum; ++i) {
+        G.vexs[i] = i+1;
     }
-    for (int i=0;i<G.vexnum;++i) {
-        for (int j=0;j<G.vexnum;++j) {
-            G.arcs[i][j]=0;
+    for (int i=0; i<G.vexnum; ++i) {
+        for (int j=0; j<G.vexnum; ++j) {
+            G.arcs[i][j] = 0;
         }
     }
-    for (int k=0;k<G.arcnum;++k) {
-        int v1,v2;
-        cin >> v1 >> v2;
-        int i=LocateVex(G,v1), j=LocateVex(G,v2);
-        G.arcs[i][j] = 1;
+    for (int i=0; i<G.arcnum; ++i) {
+        vertexType u, v;
+        cin >> u >> v;
+        int x = LocateVex(G, u);
+        int y = LocateVex(G, v);
+        G.arcs[x][y] = 1;
     }
     return OK;
 }
 
 Status printGraph(AMGraph G)
 {
-    for (int i=0;i<G.vexnum;++i) {
-        for (int j=0;j<G.vexnum;++j) {
-            printf("%d ",G.arcs[i][j]);
+    for (int i=0; i<G.vexnum; ++i) {
+        for (int j=0; j<G.vexnum; ++j) {
+            cout << G.arcs[i][j] << " ";
         }
-        printf("\n");
+        cout << endl;
     }
     return OK;
 }
